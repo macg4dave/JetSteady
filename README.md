@@ -2,60 +2,57 @@
 
 ![JetSteady](src/JetSteady/About/Preview.png)
 
-A Stationeers mod that stops small pressure differences from pushing you around while you fly with a jetpack.
+Sick of an active vent pulling you across the room? Trying to build something with your jetpack on, only to be blown away by the smallest draught?
 
-Your jetpack uses its own thrust to push back against moving air. Light draughts are cancelled. Strong ones are weakened, and a serious decompression will still throw you.
+JetSteady makes your jetpack better at holding you steady. Your jetpack fights against moving air, making it easier to fly, build and work around vents without constantly correcting your position.
 
-- **More thrust makes you steadier.** Turn it up on the jetpack when you need to hold still. It uses more propellant, as it always has.
-- It works while you are flying with the jetpack's **stabiliser** switched on (it is on by default) and there is propellant left.
-- Flying speed, thrust, controls and fuel use are unchanged, and so is walking.
-- Storm winds count as moving air too.
-- It has no effect on the turbine jetpack.
+## Not a cheat
 
-> JetSteady 0.1.0 is a test version. It has passed automated checks against the game's code (0.2.6429.27802), but has not been tested in the game yet.
+JetSteady doesn't give you unlimited thrust, free fuel or immunity to storms. It works with the thrust your jetpack already has. Small draughts can be cancelled out, stronger winds can still move you, and a serious decompression can still send you flying.
+
+- Higher thrust means better stability, at the usual cost of more propellant.
+- Your jetpack's stabiliser must be switched on and you must have propellant left.
+- Flight speed, controls and normal fuel consumption are unchanged.
+- Storms still affect you.
+- Walking is unaffected.
+- The turbine jetpack is unaffected.
+
+## Save-game safe
+
+JetSteady stores nothing in your save games. You can add it to an existing game, disable it or remove it without needing to start a new world.
 
 ## Installation
 
-1. Install BepInEx 5 and StationeersLaunchPad by following the [StationeersLaunchPad installation guide](https://github.com/StationeersLaunchPad/StationeersLaunchPad#installation).
-2. Download `JetSteady-0.1.0.zip` from the [Releases page](https://github.com/macg4dave/JetSteady/releases).
-3. Put the `JetSteady` folder from the zip into your Stationeers `mods` folder:
+1. Follow the [StationeersLaunchPad installation guide](https://github.com/StationeersLaunchPad/StationeersLaunchPad#installation) if you haven't already installed LaunchPad and BepInEx 5.
+2. Download JetSteady from the [Releases page](https://github.com/macg4dave/JetSteady/releases).
+3. Extract the JetSteady folder into your Stationeers mods folder:
    - **Windows:** `%USERPROFILE%\Documents\My Games\Stationeers\mods`
    - **Linux / Steam Deck:** `~/.local/share/Steam/steamapps/compatdata/544550/pfx/drive_c/users/steamuser/Documents/My Games/Stationeers/mods`
-4. Start the game. On the loading screen, click the **LaunchPad** box and check that **JetSteady** is ticked.
+4. Start Stationeers and make sure JetSteady is ticked in the LaunchPad window.
 
-You should end up with `mods\JetSteady\JetSteady.dll` and `mods\JetSteady\About\`. Putting the DLL in `BepInEx\plugins` will not work.
-
-To uninstall, delete the `JetSteady` folder. Nothing is stored in your saves.
+To remove the mod, simply delete the JetSteady folder.
 
 ## Settings
 
-Settings are in **main menu > Workshop > JetSteady > Mod Configuration**, or in the LaunchPad window while the game is loading. Changes apply straight away.
+Open **Workshop > JetSteady > Mod Configuration** from the main menu, or use the LaunchPad window while the game loads. Changes take effect straight away.
 
-| Setting | Default | Description |
-| --- | --- | --- |
-| Enabled | On | Tick box. Turns the mod on or off. |
-| Stabilisation Strength | Strong (75%) | Drop-down list: Light (25%), Medium (50%), Strong (75%) or Maximum (100%). How much of the jetpack's thrust is used to hold you steady. |
-| Debug Logging | Off | Tick box. Writes the wind and the correction to the log once a second, for bug reports. |
+| Stabilisation | Strength |
+| --- | ---: |
+| Light | 25% |
+| Medium | 50% |
+| Strong (default) | 75% |
+| Maximum | 100% |
 
-## Multiplayer and other mods
+Maximum uses the full available thrust for wind compensation; it does not make you immune to wind. You can also switch JetSteady off entirely.
 
-Each player who wants JetSteady installs it. The server does not need it, and other players are not affected. This comes from reading the game's code and has not been tested in a multiplayer game yet.
+## Multiplayer
 
-JetSteady should work alongside Wind Vs Gravity and Fuel Jetpack, which change different parts of the game. With Wind Vs Gravity, the two reductions add up.
+Each player who wants JetSteady should install it. The server does not need the mod, and other players are unaffected. Multiplayer support has not yet been confirmed in-game.
 
-## Problems
+## Feedback
 
-Search `BepInEx\LogOutput.log` in the game folder for **JetSteady**. If a game update breaks the mod, it says so there and leaves the game as normal. Report bugs on [GitHub](https://github.com/macg4dave/JetSteady/issues) with that log attached.
+JetSteady is currently an early test release. If something doesn't feel right, please [report it here](https://github.com/macg4dave/JetSteady/issues).
 
-## Contributing
+---
 
-You need the .NET 10 SDK and a Stationeers install with BepInEx. Copy `Stationeers.User.props.example` to `Stationeers.User.props`, set your game folder, then run:
-
-```powershell
-dotnet build JetSteady.sln -c Release
-dotnet test --solution JetSteady.sln -c Release --no-build
-```
-
-The build writes the player download to `artifacts\`. Add `-p:DeployToGame=true` to copy the mod into your own `mods` folder. [AGENTS.md](AGENTS.md) explains how the mod works, and [docs/TESTING.md](docs/TESTING.md) lists what has and has not been tested.
-
-Released under the [MIT licence](LICENSE). Stationeers is developed by RocketWerkz; JetSteady is an independent community mod.
+JetSteady is a community mod for Stationeers, developed by RocketWerkz. Released under the [MIT licence](LICENSE).

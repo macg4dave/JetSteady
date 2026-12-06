@@ -7,6 +7,6 @@ namespace JetSteady
         public const string Name = "JetSteady";
 
         /// <summary>Must equal &lt;Version&gt; in About/About.xml.</summary>
-        public const string Version = "0.1.0";
+        public const string Version = "1.0.0";
     }
 }

@@ -19,11 +19,11 @@ dotnet test --solution JetSteady.sln -c Release --no-build
 
 ## In game
 
-Nothing here has been run yet. Fill in the result when you do. Turn on **Debug Logging** to see the wind and the correction in `BepInEx\LogOutput.log`.
+Fill in the result when you run a check. Turn on **Debug Logging** to see the wind and the correction in `BepInEx\LogOutput.log`.
 
 | # | Check | Expected | Result |
 |---|---|---|---|
-| 1 | Start the game with the mod installed. | The log says `JetSteady 0.1.0 loaded.` and has no JetSteady errors. The settings panel shows tick boxes for Enabled and Debug Logging, and a four-option drop-down for Stabilisation Strength. | not run |
+| 1 | Start the game with the mod installed. | The log says `JetSteady 1.0.0 loaded.` and has no JetSteady errors. The settings panel shows tick boxes for Enabled and Debug Logging, and a four-option drop-down for Stabilisation Strength. | partly: the 6 December 2026 log shows 0.1.0 loading under LaunchPad 1.3.0 with no JetSteady errors; settings panel not recorded |
 | 2 | In a suit, hover in a room with a small pressure difference (a vent running, or a door just opened). Switch **Enabled** off and on. | Clearly less drift with the mod on. | not run |
 | 3 | Repeat 2 while flying slowly sideways and while building. | You go where you steer. | not run |
 | 4 | Repeat 2 at minimum, default and maximum jetpack thrust. | Steadier with more thrust. | not run |

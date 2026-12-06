@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetadata>
+  <Name>JetSteady</Name>
+  <ModID>stationeers.jetsteady</ModID>
+  <Author>macg4dave</Author>
+  <Version>0.1.0</Version>
+  <ModSide>Client</ModSide>
+  <ChangeLog>0.1.0 - First test version.</ChangeLog>
+  <Tags>
+    <Tag>StationeersLaunchPad</Tag>
+    <Tag>Quality of Life</Tag>
+  </Tags>
+  <Description><![CDATA[[h1]JetSteady[/h1]
+Stops small pressure differences from pushing you around while you fly with a jetpack.
+
+Your jetpack uses its own thrust to push back against moving air. Light draughts are cancelled. Strong ones are weakened, and a serious decompression will still throw you.
+
+[list]
+[*]More thrust makes you steadier: turn it up on the jetpack when you need to hold still
+[*]Flying speed, thrust, controls and fuel use are unchanged
+[*]Only works while you are flying with the jetpack's stabiliser on
+[*]Adjustable strength
+[*]Nothing is stored in your save
+[/list]
+
+JetSteady has no effect on the turbine jetpack.
+
+[h2]How to install[/h2]
+[olist]
+[*]Install BepInEx and StationeersLaunchPad by following the [url=https://github.com/StationeersLaunchPad/StationeersLaunchPad#installation]StationeersLaunchPad installation guide[/url].
+[*]Click [b]Subscribe[/b] on this page.
+[*]Start Stationeers.
+[/olist]
+
+[h2]Settings[/h2]
+Settings are in [b]main menu > Workshop > JetSteady > Mod Configuration[/b], or in the LaunchPad window while the game is loading. Changes apply straight away.
+[list]
+[*][b]Enabled[/b] (on): turns the mod on or off
+[*][b]Stabilisation Strength[/b] (Strong): Light, Medium, Strong or Maximum. How much of the jetpack's thrust is used to hold you steady
+[*][b]Debug Logging[/b] (off): writes details to the log, for bug reports
+[/list]
+
+[h2]Multiplayer[/h2]
+Each player who wants it installs it. The server does not need it, and players without it are not affected.
+
+[h2]Source code and bug reports[/h2]
+[url=https://github.com/macg4dave/JetSteady]JetSteady on GitHub[/url]]]></Description>
+  <InGameDescription><![CDATA[<size=133%><color=#ff8c1a><b>JetSteady</b></color></size>
+Stops small pressure differences from pushing you around while you fly with a jetpack.
+
+Your jetpack uses its own thrust to push back against moving air. Light draughts are cancelled. Strong ones are weakened, and a serious decompression will still throw you.
+
+ - Turn up the thrust on the jetpack to be steadier
+ - Keep the jetpack's stabiliser on
+ - Flying speed, controls and fuel use are unchanged
+
+<b>Settings</b> are in the <b>Mod Configuration</b> panel and apply straight away.
+
+Requires StationeersLaunchPad.]]></InGameDescription>
+</ModMetadata>

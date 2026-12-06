@@ -1,0 +1,93 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The plugin compiles against the game's own Mono class libraries (mscorlib/netstandard from
+    rocketstation_Data\Managed), the same approach StationeersLaunchPad uses. No game binaries
+    are copied to the output or committed to the repository.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <AssemblyName>JetSteady</AssemblyName>
+    <RootNamespace>JetSteady</RootNamespace>
+    <Version>0.1.0</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+
+    <NoStdLib>true</NoStdLib>
+    <NoConfig>true</NoConfig>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <!-- Unity ships assemblies with mismatched reference versions; harmless. -->
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+
+    <DebugType Condition="'$(Configuration)' == 'Debug'">embedded</DebugType>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <GameReference Include="mscorlib;netstandard;System;System.Core;System.ComponentModel.DataAnnotations" SourceDir="$(StationeersManagedDirectory)" />
+    <GameReference Include="Assembly-CSharp;UnityEngine;UnityEngine.CoreModule;UnityEngine.PhysicsModule;UniTask" SourceDir="$(StationeersManagedDirectory)" />
+    <GameReference Include="BepInEx;0Harmony" SourceDir="$(BepInExCoreDirectory)" />
+
+    <Reference Include="@(GameReference)" HintPath="%(SourceDir)%(Identity).dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ModAboutFile Include="About\**\*" />
+    <None Remove="About\**" />
+    <None Include="@(ModAboutFile)" />
+  </ItemGroup>
+
+  <Target Name="ValidateStationeersDirectory" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('%(GameReference.SourceDir)%(GameReference.Identity).dll')"
+           Text="Missing game/BepInEx assembly: %(GameReference.SourceDir)%(GameReference.Identity).dll. Set StationeersDirectory (see README 'Contributing') to a Stationeers install with BepInEx 5 installed. Current value: '$(StationeersDirectory)'." />
+  </Target>
+
+  <!-- Produces a ready-to-install mod folder: bin\<Config>\package\JetSteady\ -->
+  <Target Name="StageModPackage" AfterTargets="Build">
+    <PropertyGroup>
+      <ModPackageDir>$(OutDir)package\JetSteady\</ModPackageDir>
+    </PropertyGroup>
+    <RemoveDir Directories="$(ModPackageDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModPackageDir)" />
+    <Copy SourceFiles="@(ModAboutFile)" DestinationFolder="$(ModPackageDir)About\%(RecursiveDir)" />
+    <Message Importance="high" Text="Mod package staged at $(ModPackageDir)" />
+  </Target>
+
+  <!--
+    Release builds also produce the download for players: artifacts\JetSteady-<Version>.zip
+    The zip contains exactly one top-level folder, JetSteady\ (DLL + About\), so unzipping
+    it into the mods folder gives mods\JetSteady\... with no bin\Debug or bin\Release clutter.
+  -->
+  <Target Name="ZipModPackage" AfterTargets="StageModPackage" Condition="'$(Configuration)' == 'Release'">
+    <XmlPeek XmlInputPath="About\About.xml" Query="/ModMetadata/Version/text()">
+      <Output TaskParameter="Result" PropertyName="_AboutVersion" />
+    </XmlPeek>
+    <Error Condition="'$(_AboutVersion)' != '$(Version)'"
+           Text="Version mismatch: About\About.xml says '$(_AboutVersion)' but the project says '$(Version)'. Update both (and PluginInfo.Version)." />
+    <PropertyGroup>
+      <ModZipFile>$(MSBuildThisFileDirectory)..\..\artifacts\JetSteady-$(Version).zip</ModZipFile>
+    </PropertyGroup>
+    <MakeDir Directories="$(MSBuildThisFileDirectory)..\..\artifacts" />
+    <ZipDirectory SourceDirectory="$(OutDir)package" DestinationFile="$(ModZipFile)" Overwrite="true" />
+    <Message Importance="high" Text="Release zip created at $([System.IO.Path]::GetFullPath('$(ModZipFile)'))" />
+  </Target>
+
+  <!--
+    Opt-in: -p:DeployToGame=true copies the package into the local mods folder,
+    Documents\My Games\Stationeers\mods (where the game and LaunchPad load local mods from).
+    Override with -p:StationeersModsDirectory=... if needed.
+  -->
+  <Target Name="DeployModToGame" AfterTargets="StageModPackage" Condition="'$(DeployToGame)' == 'true'">
+    <PropertyGroup>
+      <_ModsDir Condition="'$(StationeersModsDirectory)' != ''">$(StationeersModsDirectory)</_ModsDir>
+      <_ModsDir Condition="'$(StationeersModsDirectory)' == ''">$([System.Environment]::GetFolderPath(SpecialFolder.MyDocuments))\My Games\Stationeers\mods</_ModsDir>
+      <ModDeployDir>$([MSBuild]::EnsureTrailingSlash('$(_ModsDir)'))JetSteady\</ModDeployDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <_PackageFiles Include="$(ModPackageDir)**\*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(ModDeployDir)" />
+    <Copy SourceFiles="@(_PackageFiles)" DestinationFolder="$(ModDeployDir)%(RecursiveDir)" />
+    <Message Importance="high" Text="Mod deployed to $(ModDeployDir)" />
+  </Target>
+</Project>

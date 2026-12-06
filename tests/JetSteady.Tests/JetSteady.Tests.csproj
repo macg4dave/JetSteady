@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The stabilisation rule is compiled in directly, so the unit and package tests run anywhere,
+    including CI. GameRuntimeTests needs a local game install and skips itself without one.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\JetSteady\WindCompensation.cs;..\..\src\JetSteady\PluginInfo.cs" LinkBase="Mod" />
+    <PackageReference Include="xunit.v3" Version="4.0.2" />
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="JetSteady.Tests.StationeersDirectory" Value="$(StationeersRoot)" />
+    <RuntimeHostConfigurationOption Include="JetSteady.Tests.Probe" Value="$(MSBuildThisFileDirectory)..\JetSteady.GameProbe\bin\$(Configuration)\JetSteady.GameProbe.dll" />
+    <RuntimeHostConfigurationOption Include="JetSteady.Tests.About" Value="$(MSBuildThisFileDirectory)..\..\src\JetSteady\About" />
+  </ItemGroup>
+</Project>

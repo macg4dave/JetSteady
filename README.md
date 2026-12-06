@@ -4,12 +4,12 @@
 
 Sick of an active vent pulling you across the room?
 
-JetSteady helps your jetpack hold you steady against draughts, making building and working around vents much less frustrating.
+JetSteady helps your jetpack hold you steady against draughts, making building less frustrating.
 
 - Uses your jetpack's existing thrust. No extra power or free fuel.
 - Doesn't change storms, atmospheric simulation or normal movement.
 - Adjustable stabilisation strength.
-- Save-game safe. Install or remove it at any time.
+- Save-game safe.
 
 ## Settings
 
@@ -22,7 +22,7 @@ Go to **Workshop > JetSteady > Mod Configuration**.
 | Strong (default) | 75% |
 | Maximum | 100% |
 
-Higher jetpack thrust gives better stability. You can also set a custom strength from 0–100% in the configuration file.
+Higher jetpack thrust gives better stability.
 
 ## Installation
 
